@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>❤️ Valentine Surprise ❤️</title>
+
+<style>
+body{
+    margin:0;
+    font-family:Arial, Helvetica, sans-serif;
+    background:linear-gradient(45deg,#ff416c,#ffffff);
+
+    /* background:linear-gradient(45deg,#ff416c,#ff4b2b); */
+    color:white;
+    text-align:center;
+    height:100vh;
+    overflow:hidden;
+}
+
+.center{
+    position:absolute;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%);
+    background:rgba(0,0,0,0.4);
+    padding:25px;
+    border-radius:15px;
+}
+
+input,button{
+    padding:10px;
+    border:none;
+    border-radius:6px;
+}
+
+button{
+    background:white;
+    color:#ff416c;
+    /* color:#ff416c; */
+    font-weight:bold;
+    cursor:pointer;
+}
+
+#surprise{display:none;}
+
+img{
+    width:250px;
+    height:300px;
+    object-fit:cover;
+    border-radius:15px;
+    margin-top:15px;
+}
+
+#typing{
+    font-size:22px;
+    margin-top:15px;
+    min-height:60px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="center" id="lock">
+    <h2>🔐 Enter Love Password</h2>
+    <input type="password" id="password" placeholder="Password">
+    <br><br>
+    <button onclick="unlock()">Open My Heart ❤️</button>
+    <p id="error"></p>
+</div>
+<div class="center" id="surprise">
+    <h1>❤️ Happy Valentine ❤️</h1>
+    <div id="typing"></div>
+    <img id="slide" src="">
+</div>
+
+<audio id="music" loop>
+    <source src="Burna_Boy_-_For_My_Hand_Feat._Ed_Sheeran_(mp3.pm).mp3" type="audio/mp3">
+</audio>
+
+<script>
+const correctPassword="Mine"; // change password
+
+// photos (replace with your pictures)
+const photos=[
+"pic1.jpg", "pic2.jpg",
+"pic3.jpg", "pic4.jpg",
+"pic5.jpg", "pic6.jpg",
+"pic7.jpg", "pic8.jpg",
+"pic9.jpg", "pic10.jpg"
+];
+
+function unlock(){
+    if(document.getElementById("password").value===correctPassword){
+        document.getElementById("lock").style.display="none";
+        document.getElementById("surprise").style.display="block";
+        document.getElementById("music").play();
+        startTyping();
+        startSlideshow();
+        hearts();
+    }else{
+        document.getElementById("error").innerHTML="Wrong password 😢";
+    }
+}
+
+//// Typing message
+const message="Hey Finest ❤️\nI wanted to send you something special and just for us. If this comes anywhere close to"
+            + "perfect, let it be these loads of love and kisses crossing the thousands of mile between us."
+            + "I want you to know that you're the light to my world and you mean so much to me." 
+             +" " + "Thank you so much for being so sweet, loving and caring. A man fine like you sure deserves "
+             + " " + "beautiful things. So take this as one of symbols of our beautiful love. Happy valentine's day my forever😍💋💖.";
+let i=0;
+function startTyping(){
+    const typing=document.getElementById("typing");
+    setInterval(()=>{
+        if(i<message.length){
+            typing.innerHTML+=message.charAt(i);
+            i++;
+        }
+    },70);
+}
+
+//// Slideshow
+let index=0;
+function startSlideshow(){
+    const slide=document.getElementById("slide");
+    slide.src=photos[0];
+    setInterval(()=>{
+        index=(index+1)%photos.length;
+        slide.src=photos[index];
+    },3000);
+}
+
+//// Floating hearts
+function hearts(){
+    setInterval(()=>{
+        const heart=document.createElement("div");
+        heart.innerHTML="❤️";
+        heart.style.position="fixed";
+        heart.style.left=Math.random()*100+"vw";
+        heart.style.top="-10px";
+        heart.style.fontSize="24px";
+        document.body.appendChild(heart);
+        setTimeout(()=>heart.remove(),4000);
+    },200);
+}
+</script>
+
+</body>
+</html>
+

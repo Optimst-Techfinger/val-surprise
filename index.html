@@ -53,9 +53,14 @@ img{
 }
 
 #typing{
-    font-size:22px;
+    font-size:13px;
+    text-align: justify;
+    font-style: italic;
+    font-family: 'Courier New', Courier, monospace;
     margin-top:15px;
     min-height:60px;
+    word-spacing: 0%;
+    font-weight: lighter;
 }
 </style>
 </head>
@@ -106,7 +111,7 @@ function unlock(){
 
 //// Typing message
 const message="Hey Finest ❤️\nI wanted to send you something special and just for us. If this comes anywhere close to"
-            + "perfect, let it be these loads of love and kisses crossing the thousands of mile between us."
+            +" " + "perfect, let it be these loads of love and kisses crossing the thousands of mile between us."
             + "I want you to know that you're the light to my world and you mean so much to me." 
              +" " + "Thank you so much for being so sweet, loving and caring. A man fine like you sure deserves "
              + " " + "beautiful things. So take this as one of symbols of our beautiful love. Happy valentine's day my forever😍💋💖.";
@@ -118,7 +123,7 @@ function startTyping(){
             typing.innerHTML+=message.charAt(i);
             i++;
         }
-    },70);
+    },150);
 }
 
 //// Slideshow
